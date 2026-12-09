@@ -6,7 +6,7 @@ export const siteConfig: SiteConfig = {
     kind: 'person',
     name: 'Marina Costa',
     handle: '@marinacosta',
-    bio: 'Compartilho recursos sobre desenvolvimento mobile, web e acessibilidade.',
+    bio: 'Compartilho recursos e guias práticos sobre desenvolvimento mobile, web e acessibilidade.',
     // Para trocar a foto, informe uma URL HTTPS e descreva a nova imagem em avatarAlt.
     // avatarUrl: 'https://exemplo.com/retrato.jpg',
     // Com avatarUrl omitido, a página usa o retrato local padrão.
