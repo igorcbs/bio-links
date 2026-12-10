@@ -133,6 +133,12 @@ export interface SocialLinkButtonProps {
 
 export type LinkButtonProps = ListLinkButtonProps | SocialLinkButtonProps;
 
+export interface LinkIconProps {
+  name: IoniconName;
+  color: string;
+  size: number;
+}
+
 export interface HtmlDocumentProps {
   children: ReactNode;
 }

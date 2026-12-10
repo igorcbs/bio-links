@@ -13,4 +13,9 @@ export function parseSiteUrl(value: string | undefined): URL | null {
   return parseAbsoluteUrl(value, ['https:']);
 }
 
+export function getSiteBasePath(siteUrl: URL | null): string {
+  const path = siteUrl?.pathname.replace(/^\/+|\/+$/gu, '');
+  return path ? `/${path}` : '';
+}
+
 export const siteUrlRequirement = 'informe uma URL HTTPS absoluta sem credenciais, consulta ou fragmento.';

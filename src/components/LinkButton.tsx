@@ -1,4 +1,3 @@
-import { Ionicons } from '@react-native-vector-icons/ionicons';
 import { Link } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -6,6 +5,7 @@ import { AccessibilityInfo, Animated, Linking, Platform, Pressable, StyleSheet, 
 import { componentTokens, getButtonColors } from '../styles/tokens';
 import { textStyle } from '../styles/typography';
 import type { LinkButtonProps } from '../types';
+import { LinkIcon } from './LinkIcon';
 
 const { button } = componentTokens;
 const iconSize = 20;
@@ -13,7 +13,6 @@ const isWeb = Platform.OS === 'web';
 
 export function LinkButton({ item, theme, variant }: LinkButtonProps) {
   const [pressed, setPressed] = useState(false);
-  const [showIcon, setShowIcon] = useState(!isWeb);
   const [scale] = useState(() => new Animated.Value(1));
   const canAnimate = useRef(false);
 
@@ -27,8 +26,6 @@ export function LinkButton({ item, theme, variant }: LinkButtonProps) {
     }
 
     if (isWeb) {
-      // Reserve o espaço do glifo durante a hidratação e carregue a fonte no cliente.
-      setShowIcon(true);
       const media = window.matchMedia('(prefers-reduced-motion: reduce)');
       const onChange = () => updatePreference(media.matches);
       media.addEventListener('change', onChange);
@@ -86,9 +83,7 @@ export function LinkButton({ item, theme, variant }: LinkButtonProps) {
         pointerEvents="none"
         style={styles.icon}
       >
-        {showIcon && (
-          <Ionicons name={item.icon} color={palette.text} size={iconSize} allowFontScaling={false} />
-        )}
+        <LinkIcon name={item.icon} color={palette.text} size={iconSize} />
       </View>
       {isList && (
         <Text style={[
