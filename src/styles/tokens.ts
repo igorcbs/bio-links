@@ -1,10 +1,5 @@
 import type { ResolvedTheme, SiteConfig, Theme } from '../types';
 
-export const webIconFont = {
-  family: 'BioLinksIonicons',
-  path: '/fonts/ionicons-14.0.0.woff2',
-} as const;
-
 // Valores de referência em design-system.md.
 const colors = {
   canvas: '#010102',
